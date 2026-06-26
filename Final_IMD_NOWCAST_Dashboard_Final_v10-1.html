@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IMD Nowcasting Dashboard</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
+h1{margin:8px;text-align:center;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}
+.panel{background:#111;border:1px solid #444}
+.title{background:#1d1d1d;padding:5px;text-align:center;font-weight:bold;font-size:12px}
+img,video{width:100%;height:200px;object-fit:contain;background:#000;display:block;cursor:pointer}
+.launch{display:flex;align-items:center;justify-content:center;height:200px;color:#fff;text-decoration:none;font-size:22px;background:#111}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center}
+#overlay img,#overlay video{max-width:96%;max-height:96%;width:auto;height:auto}
+
+#tabs{display:flex;justify-content:center;gap:10px;padding:10px;background:#111;position:sticky;top:0;z-index:100}
+#tabs button{padding:10px 16px;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>IMD NOWCAST</h1>
+<div id="tabs">
+<button onclick="showTab('radar')">RADAR</button>
+<button onclick="showTab('lightning')">LIGHTNING</button>
+<button onclick="showTab('satellite')">SATELLITE</button>
+<button onclick="showTab('rainfall')">RAINFALL</button>
+</div>
+<div class="grid">
+<div class="panel" data-cat="radar"><div class="title">Patiala Animation</div>
+<img class="zoom" src="https://mausam.imd.gov.in/Radar/animation/Converted/PTL_MAXZ.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Delhi Animation</div>
+<img class="zoom" src="https://mausam.imd.gov.in/Radar/animation/Converted/DELHI_MAXZ.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Patiala Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_ptl.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Delhi Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_delhi.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Lucknow Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_lkn.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Kufri Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_kuf.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Mukteshwar Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_mks.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Surkanda Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_sur.gif"/></div>
+<div class="panel" data-cat="radar"><div class="title">Lansdowne Radar</div>
+<img class="refresh zoom" src="https://mausam.imd.gov.in/Radar/caz_ldn.gif"/></div>
+<div class="panel" data-cat="lightning"><div class="title">Lightning BT</div>
+<img class="refresh zoom" src="https://internal.imd.gov.in/section/satmet/lightning/Lightening_BT.png"/></div>
+<div class="panel" data-cat="lightning"><div class="title">Last20 BT</div>
+<img class="refresh zoom" src="https://internal.imd.gov.in/section/satmet/lightning/Last20_BT.png"/></div>
+<div class="panel" data-cat="lightning"><div class="title">Lightning Animation</div>
+<video autoplay="" class="zoom" loop="" muted="" playsinline=""><source src="https://foreignsat.imd.gov.in/gk2a/history/ir105_ildn/animation.mp4"/></video></div>
+<div class="panel" data-cat="lightning"><div class="title">ILDN Interactive Map</div>
+<a class="launch" href="https://ildn.in/imap.php" target="_blank">⚡ Open ILDN Map</a></div>
+<div class="panel" data-cat="lightning"><div class="title">Lightning Alert Report (ILDN)</div><a class="launch" href="https://foreignsat.imd.gov.in/lightning_alert_state.txt" target="_blank">🔗 Open</a></div><div class="panel" data-cat="lightning"><div class="title">Statewise Lightning Strike Report</div><a class="launch" href="https://foreignsat.imd.gov.in/state_wise_lightning.pdf" target="_blank">⚡ Open Statewise Lightning Report</a></div>
+<div class="panel" data-cat="lightning"><div class="title">OLBS Chennai</div><a class="launch" href="https://olbs.amsschennai.gov.in/nsweb/FlightBriefing/#showLogin" target="_blank">✈ Open OLBS Chennai</a></div>
+<div class="panel" data-cat="lightning"><div class="title">OLBS Delhi</div><a class="launch" href="https://olbs.amssdelhi.gov.in/nsweb/FlightBriefing/#showLogin" target="_blank">✈ Open OLBS Delhi</a></div>
+<div class="panel" data-cat="misc"><div class="title">METAR</div><a class="launch" href="https://olbs.amssdelhi.gov.in/nsweb/FlightBriefing/#showMetars" target="_blank">✈ Open METAR</a></div><div class="panel" data-cat="misc"><div class="title">MC Dehradun</div><a class="launch" href="https://mausam.imd.gov.in/dehradun/" target="_blank">🏔 Open MC Dehradun</a></div><div class="panel" data-cat="rainfall"><div class="title">Three Hour R/F (HEM)</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/h3_3rhe.jpg"/></div><div class="panel" data-cat="rainfall"><div class="title">Daily R/F (HEM)</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/HEM_India.jpg"/></div><div class="panel" data-cat="rainfall"><div class="title">Satellite Estimated Rain Rate (HEM)</div><a class="launch" href="https://foreignsat.imd.gov.in/HEM_rainrate.html" target="_blank">🔗 Open</a></div><div class="panel" data-cat="rainfall"><div class="title">Intense Spell (&gt;15 mm/hr) Alert</div><a class="launch" href="https://foreignsat.imd.gov.in/rain_alert.txt" target="_blank">🔗 Open</a></div><div class="panel" data-cat="rainfall"><div class="title">T-phi Grams</div><a class="launch" href="https://satmet.imd.gov.in/tphigram.htm" target="_blank">🔗 Open</a></div><div class="panel" data-cat="satellite"><div class="title">Day Microphysics Animation</div><video autoplay="" class="zoom" loop="" muted="" playsinline=""><source src="https://foreignsat.imd.gov.in/gk2a/history/daymicrophysics/animation.mp4"/></video></div><div class="panel" data-cat="satellite"><div class="title">CTT Animation</div><video autoplay="" class="zoom" loop="" muted="" playsinline=""><source src="https://foreignsat.imd.gov.in/gk2a/history/ir105_ctt/animation.mp4"/></video></div><div class="panel" data-cat="satellite"><div class="title">Night IR Animation</div><video autoplay="" class="zoom" loop="" muted="" playsinline=""><source src="https://foreignsat.imd.gov.in/gk2a/history/night_ir_alpha/animation.mp4"/></video></div><div class="panel" data-cat="satellite"><div class="title">Visible (Asia)</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/hrasiasec_vis.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">Water Vapour</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/hrasiasec_wv.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">NW Sector Visible</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/nwsec_vis.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">NW Sector SWIR</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/nwsec_swir.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">NW Sector MIR</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/nwsec_mir.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">NW Sector IR-1</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/nwsec_ir1.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">NW Sector RGB</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/nwsec_mp.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">Cold Cloud (&lt; -30°C)</div><img class="refresh zoom" src="https://satmet.imd.gov.in/ImgR/asianew.jpg"/></div><div class="panel" data-cat="satellite"><div class="title">Satellite Portal</div><a class="launch" href="https://satmet.imd.gov.in/" target="_blank">🛰 Open Satellite Portal</a></div><div class="panel" data-cat="satellite"><div class="title">MeteoSat</div><a class="launch" href="https://foreignsat.imd.gov.in" target="_blank">🛰 Open MeteoSat</a></div><div class="panel" data-cat="satellite"><div class="title">Rapid 2 Beta</div><a class="launch" href="https://rapid.imd.gov.in/r2v/" target="_blank">🚀 Open Rapid 2 Beta</a></div><div class="panel" data-cat="satellite"><div class="title">Mausam Portal</div><a class="launch" href="https://mausam.imd.gov.in/" target="_blank">🌐 Open Mausam Portal</a></div><div class="panel" data-cat="satellite"><div class="title">MC Dehradun</div><a class="launch" href="https://mausam.imd.gov.in/dehradun/" target="_blank">🏔 Open MC Dehradun</a></div><div class="panel" data-cat="rainfall"><div class="title">AWS / ARG</div><a class="launch" href="http://aws.imd.gov.in:8091/internal/login.php" target="_blank">🌧 Open AWS / ARG</a></div></div>
+<div id="overlay" onclick="this.style.display='none';this.innerHTML=''"></div>
+<script>
+setInterval(()=>{
+ document.querySelectorAll('img.refresh').forEach(img=>{
+   img.src=img.src.split('?')[0]+'?t='+Date.now();
+ });
+},60000);
+
+const ov=document.getElementById('overlay');
+document.querySelectorAll('.zoom').forEach(el=>{
+ el.onclick=(e)=>{
+   ov.style.display='flex';
+   if(el.tagName==='IMG'){
+     ov.innerHTML='<img src="'+el.src+'">';
+   }else{
+     ov.innerHTML='<video controls autoplay loop style="max-width:96%;max-height:96%"><source src="'+el.querySelector('source').src+'"></video>';
+   }
+ };
+});
+
+function showTab(cat){
+ document.querySelectorAll('.grid>.panel').forEach(p=>{
+   p.style.display=(p.dataset.cat===cat)?'block':'none';
+ });
+}
+showTab('radar');
+</script>
+</body>
+</html>
